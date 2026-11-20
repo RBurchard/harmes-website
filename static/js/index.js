@@ -372,6 +372,75 @@ async function loadPublications() {
     }
 }
 
+// Theme Toggle (Light / Dark / System Auto - shared preference with rburchard.github.io)
+const THEME_STORAGE_KEY = 'rb-theme-preference';
+const SUN_ICON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+const MOON_ICON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+function getSavedTheme() {
+    try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        return (saved === 'dark' || saved === 'light') ? saved : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function getPreferredTheme() {
+    const saved = getSavedTheme();
+    if (saved) {
+        return saved;
+    }
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+        themeMeta.setAttribute('content', theme === 'dark' ? '#091524' : '#2563eb');
+    }
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+        const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        btn.innerHTML = theme === 'dark' ? SUN_ICON_SVG : MOON_ICON_SVG;
+    }
+}
+
+function initThemeToggle() {
+    applyTheme(getPreferredTheme());
+
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
+            const next = current === 'dark' ? 'light' : 'dark';
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, next);
+            } catch (e) {
+                // Storage disabled or quota exceeded; theme still updates for session
+            }
+            applyTheme(next);
+        });
+    }
+
+    if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onOsChange = function (e) {
+            if (!getSavedTheme()) {
+                applyTheme(e.matches ? 'dark' : 'light');
+            }
+        };
+        if (typeof mq.addEventListener === 'function') {
+            mq.addEventListener('change', onOsChange);
+        } else if (typeof mq.addListener === 'function') {
+            mq.addListener(onOsChange);
+        }
+    }
+}
+
 // Initialise upon page load
 function initPage() {
     // Bulma Carousel / Slider if present
@@ -390,6 +459,7 @@ function initPage() {
         bulmaSlider.attach();
     }
 
+    initThemeToggle();
     setupVideoCarouselAutoplay();
     loadPublications();
 }
