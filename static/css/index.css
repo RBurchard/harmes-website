@@ -1103,3 +1103,208 @@ a:focus {
   box-shadow: var(--shadow-lg);
   filter: brightness(0.95);
 }
+
+/* Benchmark Performance Section */
+.performance-section {
+  padding-top: 3.5rem;
+  padding-bottom: 4.5rem;
+  background: var(--background-primary);
+}
+
+.performance-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.performance-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.performance-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 0.8rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.performance-input {
+  padding-left: 2.2rem !important;
+  background: var(--background-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.performance-input::placeholder {
+  color: var(--text-light);
+}
+
+.performance-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.performance-selects .select select {
+  background: var(--background-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.performance-table-wrapper {
+  overflow-x: auto;
+  background: var(--background-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.performance-table {
+  margin-bottom: 0 !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: 0.9rem;
+}
+
+.performance-table thead th {
+  background: var(--background-accent);
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  padding: 0.85rem 0.9rem;
+}
+
+.performance-table thead th.sortable-col {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.performance-table thead th.sortable-col:hover {
+  background: var(--border-color);
+}
+
+.sort-indicator {
+  font-size: 0.7rem;
+  margin-left: 0.25rem;
+  color: var(--primary-color);
+}
+
+.performance-table tbody td {
+  border-color: var(--divider-subtle) !important;
+  vertical-align: middle;
+  padding: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.performance-table tbody tr:hover {
+  background: var(--background-secondary) !important;
+}
+
+.perf-paper-cell {
+  min-width: 210px;
+  max-width: 290px;
+}
+
+.perf-paper-link {
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.perf-paper-link:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.perf-paper-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  line-height: 1.35;
+  margin-top: 0.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.perf-f1-cell,
+.perf-window-cell {
+  white-space: nowrap;
+}
+
+.perf-f1-badge {
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+}
+
+.perf-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.perf-mod-tag {
+  font-weight: 600;
+  font-size: 0.74rem !important;
+}
+
+.perf-mod-tag.mod-imu {
+  background-color: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.perf-mod-tag.mod-audio {
+  background-color: rgba(168, 85, 247, 0.12);
+  color: #7e22ce;
+}
+
+.perf-mod-tag.mod-env {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.perf-notes-cell {
+  min-width: 200px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+[data-theme="dark"] .performance-table tbody tr:hover {
+  background: rgba(30, 58, 95, 0.35) !important;
+}
+
+[data-theme="dark"] .perf-paper-link {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .perf-mod-tag.mod-imu {
+  background-color: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.25);
+}
+
+[data-theme="dark"] .perf-mod-tag.mod-audio {
+  background-color: rgba(192, 132, 252, 0.18);
+  color: #d8b4fe;
+  border: 1px solid rgba(216, 180, 254, 0.25);
+}
+
+[data-theme="dark"] .perf-mod-tag.mod-env {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(110, 231, 183, 0.25);
+}

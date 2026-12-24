@@ -1,0 +1,60 @@
+name: Check New HARMES Benchmark Papers
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-papers:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Query OpenAlex for new citing papers
+        id: check
+        run: python scripts/check_new_papers.py
+
+      - name: Open Pull Request for new papers
+        if: steps.check.outputs.has_new_papers == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: bot/new-harmes-benchmarks
+          delete-branch: true
+          commit-message: 'chore(benchmarks): add newly discovered citing paper(s) for review'
+          title: 'chore(benchmarks): new HARMES citing paper(s) discovered'
+          labels: |
+            benchmarks
+            automated
+          body: |
+            ### Newly Discovered Papers Citing HARMES
+
+            The daily OpenAlex check found new publication(s) citing the HARMES paper or dataset and added them to `pending_papers` in [`static/data/benchmarks.json`](static/data/benchmarks.json):
+
+            ${{ steps.check.outputs.new_papers_markdown }}
+
+            ---
+
+            ### Next Steps (e.g. with Antigravity / Gemini)
+            1. Download and inspect the PDF(s) listed above.
+            2. If the paper reports HARMES benchmark results, move it from `pending_papers` into `entries` in `static/data/benchmarks.json` with:
+               - `f1_score` (numeric, e.g. `0.82`) and `f1_display` (e.g. `"0.82 (Macro)"`)
+               - `modalities` (e.g. `["IMU", "Audio", "Environmental"]`)
+               - `architecture` (e.g. `"Gated Multi-modal Fusion (GMF)"`)
+               - `evaluation` (e.g. `"LOPO"`, `"5-fold CV"`, `"TTS"`)
+               - `window_size` (e.g. `"10 s (500 samples @ 50 Hz)"`)
+               - `specialities` (overlap, fusion details, class subset, etc.)
+            3. If the paper only cites HARMES without reporting new HARMES benchmark numbers, move its `openalex_id` to `ignored_work_ids` and remove it from `pending_papers`.
+            4. Merge this PR to update the live performance table on the website.

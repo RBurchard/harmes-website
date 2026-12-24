@@ -624,6 +624,135 @@
       </div>
     </section>
 
+    <!-- Benchmark Performance Overview -->
+    <section class="section performance-section" id="performance">
+      <div class="container is-max-widescreen">
+        <div class="columns is-centered">
+          <div class="column is-11">
+
+            <div class="publications-header has-text-centered">
+              <h2 class="title is-3">Benchmark Performance</h2>
+              <p class="subtitle is-6 has-text-grey">
+                Reported F1-scores, sensing modalities, architectures, and evaluation setups on the HARMES dataset.
+              </p>
+              <div class="publications-badge-container">
+                <span class="tag is-info is-light is-rounded" id="performance-count-badge">
+                  <i class="fas fa-chart-bar mr-1"></i> 8 results
+                </span>
+                <span class="tag is-success is-light is-rounded">
+                  <i class="fab fa-github mr-1"></i> Tracked daily via GitHub Actions
+                </span>
+                <span class="tag is-dark is-light is-rounded" id="performance-updated-badge">
+                  <i class="far fa-calendar-alt mr-1"></i> Updated: 2026-12-24
+                </span>
+              </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="performance-controls">
+              <div class="performance-search-wrap">
+                <span class="performance-search-icon"><i class="fas fa-search"></i></span>
+                <input
+                  type="search"
+                  id="perf-search"
+                  class="input is-small is-rounded performance-input"
+                  placeholder="Filter by paper, architecture, or notes..."
+                  aria-label="Filter benchmark results"
+                >
+              </div>
+              <div class="performance-selects">
+                <div class="select is-small is-rounded">
+                  <select id="perf-modality-filter" aria-label="Filter by modality">
+                    <option value="">All Modalities</option>
+                    <option value="IMU">IMU</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Environmental">Environmental</option>
+                  </select>
+                </div>
+                <div class="select is-small is-rounded">
+                  <select id="perf-eval-filter" aria-label="Filter by evaluation paradigm">
+                    <option value="">All Evaluations</option>
+                    <option value="LOPO">LOPO</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance Table -->
+            <div class="performance-table-wrapper">
+              <table class="table is-fullwidth is-hoverable performance-table" id="performance-table">
+                <thead>
+                  <tr>
+                    <th class="sortable-col" data-sort="paper">Paper <span class="sort-indicator"></span></th>
+                    <th class="sortable-col is-sorted-desc" data-sort="f1_score">F1-Score <span class="sort-indicator">▼</span></th>
+                    <th>Modalities</th>
+                    <th class="sortable-col" data-sort="architecture">Architecture <span class="sort-indicator"></span></th>
+                    <th class="sortable-col" data-sort="evaluation">Evaluation <span class="sort-indicator"></span></th>
+                    <th class="sortable-col" data-sort="window_size">Window Size <span class="sort-indicator"></span></th>
+                    <th>Specialities</th>
+                  </tr>
+                </thead>
+                <tbody id="performance-table-body">
+                  <tr>
+                    <td class="perf-paper-cell">
+                      <a href="https://arxiv.org/abs/2606.27886" target="_blank" rel="noopener noreferrer" class="perf-paper-link">
+                        Mohamady et al. (2026)
+                      </a>
+                      <div class="perf-paper-subtitle">A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset</div>
+                    </td>
+                    <td class="perf-f1-cell">
+                      <span class="tag is-success is-light is-rounded perf-f1-badge">0.82 (Macro)</span>
+                    </td>
+                    <td class="perf-modalities-cell">
+                      <div class="perf-tag-group">
+                        <span class="tag is-light is-rounded perf-mod-tag mod-imu">IMU</span>
+                        <span class="tag is-light is-rounded perf-mod-tag mod-audio">Audio</span>
+                        <span class="tag is-light is-rounded perf-mod-tag mod-env">Environmental</span>
+                      </div>
+                    </td>
+                    <td>Gated Multi-modal Fusion (GMF)</td>
+                    <td><span class="tag is-link is-light is-rounded">LOPO</span></td>
+                    <td class="perf-window-cell">10 s (500 samples @ 50 Hz)</td>
+                    <td class="perf-notes-cell">Intermediate multiplicative gating; non-overlapping windows for LOPO (+6 pp over baseline)</td>
+                  </tr>
+                  <tr>
+                    <td class="perf-paper-cell">
+                      <a href="https://arxiv.org/abs/2605.02596" target="_blank" rel="noopener noreferrer" class="perf-paper-link">
+                        Burchard et al. (2026)
+                      </a>
+                      <div class="perf-paper-subtitle">HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound</div>
+                    </td>
+                    <td class="perf-f1-cell">
+                      <span class="tag is-info is-light is-rounded perf-f1-badge">0.76 (Macro)</span>
+                    </td>
+                    <td class="perf-modalities-cell">
+                      <div class="perf-tag-group">
+                        <span class="tag is-light is-rounded perf-mod-tag mod-imu">IMU</span>
+                        <span class="tag is-light is-rounded perf-mod-tag mod-audio">Audio</span>
+                        <span class="tag is-light is-rounded perf-mod-tag mod-env">Environmental</span>
+                      </div>
+                    </td>
+                    <td>Late-Fusion Concatenation</td>
+                    <td><span class="tag is-link is-light is-rounded">LOPO</span></td>
+                    <td class="perf-window-cell">10 s (500 samples @ 50 Hz)</td>
+                    <td class="perf-notes-cell">Original HARMES dataset baseline; modality-specific encoders + feature concatenation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="publications-footer-note has-text-centered mt-4">
+              <p class="is-size-7 has-text-grey">
+                Data sourced from <a href="static/data/benchmarks.json" target="_blank" rel="noopener noreferrer">benchmarks.json</a>.
+                New citing papers are checked daily via GitHub Actions and opened as a Pull Request for review.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -647,6 +776,8 @@
                  target="_blank" rel="noopener noreferrer">Code</a>
               &nbsp;|&nbsp;
               <a href="#publications">Publications</a>
+              &nbsp;|&nbsp;
+              <a href="#performance">Performance</a>
             </p>
             <p>
               This page uses the

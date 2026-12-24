@@ -441,6 +441,285 @@ function initThemeToggle() {
     }
 }
 
+// Benchmark Performance Table (loaded from static/data/benchmarks.json)
+const FALLBACK_BENCHMARKS = {
+    last_updated: '2026-12-24',
+    entries: [
+        {
+            id: 'salsa-2026-ssl',
+            paper_title: 'Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems',
+            short_citation: 'Chen et al. (2026) — SALSA',
+            year: 2026,
+            paper_url: 'https://arxiv.org/abs/2612.35302',
+            pdf_url: 'https://arxiv.org/pdf/2612.35302',
+            f1_score: 0.876,
+            f1_display: '0.876 (Macro)',
+            modalities: ['IMU', 'Audio'],
+            architecture: 'SALSA (Dilated Conv + 1-Layer Transformer + Linear Probe)',
+            evaluation: '5-fold CV (Subject-wise)',
+            window_size: 'Not specified (patch-based)',
+            specialities: 'Self-supervised pretraining on 15 classes; frozen embeddings + linear probe (87.9% Bal. Acc.)'
+        },
+        {
+            id: 'harmes-2026-gmf-3fold',
+            paper_title: 'A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset',
+            short_citation: 'Mohamady et al. (2026) — GMF',
+            year: 2026,
+            paper_url: 'https://arxiv.org/abs/2606.27886',
+            pdf_url: 'https://arxiv.org/pdf/2606.27886',
+            f1_score: 0.827,
+            f1_display: '0.827 (Macro)',
+            modalities: ['IMU', 'Audio', 'Environmental'],
+            architecture: 'Gated Multi-modal Fusion (GMF)',
+            evaluation: '3-fold CV',
+            window_size: '10 s (500 samples @ 50 Hz)',
+            specialities: 'Intermediate multiplicative gating; 50% window overlap (16 classes incl. Null)'
+        },
+        {
+            id: 'harmes-2026-gmf-lopo',
+            paper_title: 'A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset',
+            short_citation: 'Mohamady et al. (2026) — GMF',
+            year: 2026,
+            paper_url: 'https://arxiv.org/abs/2606.27886',
+            pdf_url: 'https://arxiv.org/pdf/2606.27886',
+            f1_score: 0.819,
+            f1_display: '0.819 (Macro)',
+            modalities: ['IMU', 'Audio', 'Environmental'],
+            architecture: 'Gated Multi-modal Fusion (GMF)',
+            evaluation: 'LOPO',
+            window_size: '10 s (500 samples @ 50 Hz)',
+            specialities: 'Intermediate multiplicative gating; non-overlapping windows (+5.9 pp over baseline)'
+        },
+        {
+            id: 'harmes-2026-baseline',
+            paper_title: 'HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound',
+            short_citation: 'Burchard et al. (2026)',
+            year: 2026,
+            paper_url: 'https://arxiv.org/abs/2605.02596',
+            pdf_url: 'https://arxiv.org/pdf/2605.02596',
+            f1_score: 0.76,
+            f1_display: '0.760 (Macro)',
+            modalities: ['IMU', 'Audio'],
+            architecture: 'Late-Fusion Concatenation',
+            evaluation: 'LOPO',
+            window_size: '5 s (50 Hz)',
+            specialities: 'Original HARMES dataset baseline (both-wrist IMUs + audio; 0.75 with humidity)'
+        },
+        {
+            id: 'wisp-2026-ad',
+            paper_title: 'WISP: Composable Representations for Wrist-Worn Activity Recognition',
+            short_citation: 'Wu et al. (2026) — Attend & Discriminate',
+            year: 2026,
+            paper_url: 'https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4',
+            pdf_url: 'https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf',
+            f1_score: 0.468,
+            f1_display: '0.468 (Macro)',
+            modalities: ['IMU'],
+            architecture: 'Attend-and-Discriminate',
+            evaluation: '5-split Participant-disjoint',
+            window_size: '5 s (50 Hz)',
+            specialities: '3-axis wrist accelerometer only; averaged across left/right wrists (16 classes incl. Null)'
+        }
+    ]
+};
+
+function getModalityClass(modality) {
+    const m = (modality || '').toLowerCase();
+    if (m.includes('imu') || m.includes('motion') || m.includes('acc') || m.includes('gyro')) return 'mod-imu';
+    if (m.includes('audio') || m.includes('sound') || m.includes('mic')) return 'mod-audio';
+    if (m.includes('env') || m.includes('temp') || m.includes('hum') || m.includes('press')) return 'mod-env';
+    return 'mod-other';
+}
+
+function populateSelectOptions(selectEl, values, defaultLabel) {
+    if (!selectEl) return;
+    const current = selectEl.value;
+    selectEl.innerHTML = `<option value="">${escapeHTML(defaultLabel)}</option>` +
+        values.map(v => `<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('');
+    if (values.includes(current)) {
+        selectEl.value = current;
+    }
+}
+
+function renderPerformanceTable(entries, state) {
+    const tbody = document.getElementById('performance-table-body');
+    const countBadge = document.getElementById('performance-count-badge');
+    if (!tbody) return;
+
+    const query = (state.search || '').trim().toLowerCase();
+    const modFilter = state.modality || '';
+    const evalFilter = state.evaluation || '';
+
+    const filtered = entries.filter(entry => {
+        if (modFilter && !(entry.modalities || []).includes(modFilter)) return false;
+        if (evalFilter && entry.evaluation !== evalFilter) return false;
+        if (query) {
+            const haystack = [
+                entry.short_citation,
+                entry.paper_title,
+                entry.architecture,
+                entry.evaluation,
+                entry.window_size,
+                entry.specialities,
+                (entry.modalities || []).join(' ')
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(query)) return false;
+        }
+        return true;
+    });
+
+    const sorted = [...filtered].sort((a, b) => {
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        const key = state.sortKey;
+        if (key === 'f1_score') {
+            return ((Number(a.f1_score) || 0) - (Number(b.f1_score) || 0)) * dir;
+        }
+        const valA = key === 'paper' ? (a.short_citation || a.paper_title || '') : (a[key] || '');
+        const valB = key === 'paper' ? (b.short_citation || b.paper_title || '') : (b[key] || '');
+        return String(valA).localeCompare(String(valB)) * dir;
+    });
+
+    if (countBadge) {
+        const total = entries.length;
+        const shown = sorted.length;
+        const label = shown === total
+            ? `${total} result${total === 1 ? '' : 's'}`
+            : `${shown} of ${total} results`;
+        countBadge.innerHTML = `<i class="fas fa-chart-bar mr-1"></i> ${label}`;
+    }
+
+    if (sorted.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="has-text-centered has-text-grey py-5">
+              No benchmark entries match the current filters.
+            </td>
+          </tr>`;
+        return;
+    }
+
+    tbody.innerHTML = sorted.map(entry => {
+        const citation = escapeHTML(entry.short_citation || `${entry.paper_title || 'Untitled'} (${entry.year || ''})`);
+        const title = escapeHTML(entry.paper_title || '');
+        const paperUrl = escapeHTML(entry.paper_url || entry.pdf_url || '#');
+        const f1Val = Number(entry.f1_score);
+        const f1Text = escapeHTML(entry.f1_display || (Number.isFinite(f1Val) ? f1Val.toFixed(2) : '—'));
+        const f1BadgeClass = f1Val >= 0.8 ? 'is-success' : 'is-info';
+
+        const modsHtml = (entry.modalities || []).map(mod =>
+            `<span class="tag is-light is-rounded perf-mod-tag ${getModalityClass(mod)}">${escapeHTML(mod)}</span>`
+        ).join('');
+
+        return `
+        <tr>
+          <td class="perf-paper-cell">
+            <a href="${paperUrl}" target="_blank" rel="noopener noreferrer" class="perf-paper-link">
+              ${citation}
+            </a>
+            ${title ? `<div class="perf-paper-subtitle">${title}</div>` : ''}
+          </td>
+          <td class="perf-f1-cell">
+            <span class="tag ${f1BadgeClass} is-light is-rounded perf-f1-badge">${f1Text}</span>
+          </td>
+          <td class="perf-modalities-cell">
+            <div class="perf-tag-group">${modsHtml}</div>
+          </td>
+          <td>${escapeHTML(entry.architecture || '—')}</td>
+          <td><span class="tag is-link is-light is-rounded">${escapeHTML(entry.evaluation || '—')}</span></td>
+          <td class="perf-window-cell">${escapeHTML(entry.window_size || '—')}</td>
+          <td class="perf-notes-cell">${escapeHTML(entry.specialities || '—')}</td>
+        </tr>`;
+    }).join('');
+}
+
+async function loadPerformance() {
+    const tbody = document.getElementById('performance-table-body');
+    if (!tbody) return;
+
+    let data = FALLBACK_BENCHMARKS;
+    try {
+        const resp = await fetch('static/data/benchmarks.json', { cache: 'no-cache' });
+        if (resp.ok) {
+            const json = await resp.json();
+            if (json && Array.isArray(json.entries) && json.entries.length > 0) {
+                data = json;
+            }
+        }
+    } catch (e) {
+        // Fallback to embedded data (e.g., when opened via file://)
+    }
+
+    const updatedBadge = document.getElementById('performance-updated-badge');
+    if (updatedBadge && data.last_updated) {
+        updatedBadge.innerHTML = `<i class="far fa-calendar-alt mr-1"></i> Updated: ${escapeHTML(data.last_updated)}`;
+    }
+
+    const entries = data.entries || [];
+    const allModalities = Array.from(new Set(entries.flatMap(e => e.modalities || []))).sort();
+    const allEvals = Array.from(new Set(entries.map(e => e.evaluation).filter(Boolean))).sort();
+
+    const searchInput = document.getElementById('perf-search');
+    const modSelect = document.getElementById('perf-modality-filter');
+    const evalSelect = document.getElementById('perf-eval-filter');
+
+    populateSelectOptions(modSelect, allModalities, 'All Modalities');
+    populateSelectOptions(evalSelect, allEvals, 'All Evaluations');
+
+    const state = {
+        search: '',
+        modality: '',
+        evaluation: '',
+        sortKey: 'f1_score',
+        sortDir: 'desc'
+    };
+
+    const update = () => renderPerformanceTable(entries, state);
+
+    if (searchInput) {
+        searchInput.addEventListener('input', e => {
+            state.search = e.target.value;
+            update();
+        });
+    }
+    if (modSelect) {
+        modSelect.addEventListener('change', e => {
+            state.modality = e.target.value;
+            update();
+        });
+    }
+    if (evalSelect) {
+        evalSelect.addEventListener('change', e => {
+            state.evaluation = e.target.value;
+            update();
+        });
+    }
+
+    const headers = document.querySelectorAll('#performance-table th.sortable-col');
+    headers.forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.getAttribute('data-sort');
+            if (!key) return;
+            if (state.sortKey === key) {
+                state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+            } else {
+                state.sortKey = key;
+                state.sortDir = key === 'f1_score' ? 'desc' : 'asc';
+            }
+            headers.forEach(h => {
+                h.classList.remove('is-sorted-asc', 'is-sorted-desc');
+                const ind = h.querySelector('.sort-indicator');
+                if (ind) ind.textContent = '';
+            });
+            th.classList.add(state.sortDir === 'asc' ? 'is-sorted-asc' : 'is-sorted-desc');
+            const ind = th.querySelector('.sort-indicator');
+            if (ind) ind.textContent = state.sortDir === 'asc' ? '▲' : '▼';
+            update();
+        });
+    });
+
+    update();
+}
+
 // Initialise upon page load
 function initPage() {
     // Bulma Carousel / Slider if present
@@ -462,6 +741,7 @@ function initPage() {
     initThemeToggle();
     setupVideoCarouselAutoplay();
     loadPublications();
+    loadPerformance();
 }
 
 if (document.readyState === 'loading') {
