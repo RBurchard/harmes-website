@@ -637,13 +637,13 @@
               </p>
               <div class="publications-badge-container">
                 <span class="tag is-info is-light is-rounded" id="performance-count-badge">
-                  <i class="fas fa-chart-bar mr-1"></i> 8 results
+                  <i class="fas fa-chart-bar mr-1"></i> 60 results
                 </span>
                 <span class="tag is-success is-light is-rounded">
                   <i class="fab fa-github mr-1"></i> Tracked daily via GitHub Actions
                 </span>
                 <span class="tag is-dark is-light is-rounded" id="performance-updated-badge">
-                  <i class="far fa-calendar-alt mr-1"></i> Updated: 2026-12-24
+                  <i class="far fa-calendar-alt mr-1"></i> Updated: 2026-12-25
                 </span>
               </div>
             </div>
@@ -662,6 +662,11 @@
               </div>
               <div class="performance-selects">
                 <div class="select is-small is-rounded">
+                  <select id="perf-paper-filter" aria-label="Filter by paper">
+                    <option value="">All Papers</option>
+                  </select>
+                </div>
+                <div class="select is-small is-rounded">
                   <select id="perf-modality-filter" aria-label="Filter by modality">
                     <option value="">All Modalities</option>
                     <option value="IMU">IMU</option>
@@ -673,6 +678,8 @@
                   <select id="perf-eval-filter" aria-label="Filter by evaluation paradigm">
                     <option value="">All Evaluations</option>
                     <option value="LOPO">LOPO</option>
+                    <option value="3-fold CV">3-fold CV</option>
+                    <option value="5-fold CV (Subject-disjoint)">5-fold CV (Subject-disjoint)</option>
                   </select>
                 </div>
               </div>

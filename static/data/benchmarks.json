@@ -1,52 +1,53 @@
 {
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "entries": [
     {
-      "id": "salsa-2026-ssl",
+      "id": "salsa-2026-salsa",
       "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
-      "short_citation": "Chen et al. (2026) — SALSA",
       "year": 2026,
       "paper_url": "https://arxiv.org/abs/2612.35302",
       "pdf_url": "https://arxiv.org/pdf/2612.35302",
       "openalex_id": "https://openalex.org/W7253975336",
-      "f1_score": 0.876,
-      "f1_display": "0.876 (Macro)",
       "modalities": [
         "IMU",
         "Audio"
       ],
-      "architecture": "SALSA (Dilated Conv + 1-Layer Transformer + Linear Probe)",
-      "evaluation": "5-fold CV (Subject-wise)",
+      "evaluation": "5-fold CV (Subject-disjoint)",
       "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — SALSA",
+      "f1_score": 0.876,
+      "f1_display": "0.876 (Macro)",
+      "architecture": "SALSA (Dilated Conv + 1-Layer Transformer + Linear Probe)",
       "specialities": "Self-supervised pretraining on 15 classes; frozen embeddings + linear probe (87.9% Bal. Acc.)"
     },
     {
       "id": "salsa-2026-supervised",
       "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
-      "short_citation": "Chen et al. (2026) — Supervised",
       "year": 2026,
       "paper_url": "https://arxiv.org/abs/2612.35302",
       "pdf_url": "https://arxiv.org/pdf/2612.35302",
       "openalex_id": "https://openalex.org/W7253975336",
-      "f1_score": 0.839,
-      "f1_display": "0.839 (Macro)",
       "modalities": [
         "IMU",
         "Audio"
       ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — Supervised",
+      "f1_score": 0.839,
+      "f1_display": "0.839 (Macro)",
       "architecture": "Dilated Conv + 1-Layer Transformer (Supervised)",
-      "evaluation": "5-fold CV (Subject-wise)",
-      "window_size": "Not specified",
       "specialities": "Fully supervised baseline on 15 classes (84.4% Bal. Acc.)"
     },
     {
-      "id": "harmes-2026-gmf-3fold",
+      "id": "fusion-2026-gmf-3fold",
       "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
-      "short_citation": "Mohamady et al. (2026) — GMF",
       "year": 2026,
       "paper_url": "https://arxiv.org/abs/2606.27886",
       "pdf_url": "https://arxiv.org/pdf/2606.27886",
       "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — GMF",
       "f1_score": 0.827,
       "f1_display": "0.827 (Macro)",
       "modalities": [
@@ -56,17 +57,17 @@
       ],
       "architecture": "Gated Multi-modal Fusion (GMF)",
       "evaluation": "3-fold CV",
-      "window_size": "10 s (500 samples @ 50 Hz)",
-      "specialities": "Intermediate multiplicative gating; 50% window overlap (16 classes incl. Null)"
+      "specialities": "Intermediate multiplicative gating; 50% overlap (16 classes incl. Null)"
     },
     {
-      "id": "harmes-2026-gmf-lopo",
+      "id": "fusion-2026-gmf-lopo",
       "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
-      "short_citation": "Mohamady et al. (2026) — GMF",
       "year": 2026,
       "paper_url": "https://arxiv.org/abs/2606.27886",
       "pdf_url": "https://arxiv.org/pdf/2606.27886",
       "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — GMF",
       "f1_score": 0.819,
       "f1_display": "0.819 (Macro)",
       "modalities": [
@@ -76,36 +77,329 @@
       ],
       "architecture": "Gated Multi-modal Fusion (GMF)",
       "evaluation": "LOPO",
-      "window_size": "10 s (500 samples @ 50 Hz)",
       "specialities": "Intermediate multiplicative gating; non-overlapping windows (+5.9 pp over baseline)"
     },
     {
-      "id": "harmes-2026-baseline",
+      "id": "fusion-2026-late",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — Late Fusion",
+      "f1_score": 0.817,
+      "f1_display": "0.817 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Late Fusion (Embedding Concatenation + MLP)",
+      "evaluation": "3-fold CV",
+      "specialities": "50% overlap (16 classes incl. Null)"
+    },
+    {
+      "id": "salsa-2026-comm",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — CoMM",
+      "f1_score": 0.812,
+      "f1_display": "0.812 (Macro)",
+      "architecture": "CoMM (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (81.7% Bal. Acc.)"
+    },
+    {
+      "id": "fusion-2026-cma",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — CMA",
+      "f1_score": 0.795,
+      "f1_display": "0.795 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Cross-Modal Attention (CMA)",
+      "evaluation": "3-fold CV",
+      "specialities": "50% overlap (16 classes incl. Null)"
+    },
+    {
+      "id": "fusion-2026-cls",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — CLS Transformer",
+      "f1_score": 0.793,
+      "f1_display": "0.793 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "CLS-Token Transformer Fusion",
+      "evaluation": "3-fold CV",
+      "specialities": "50% overlap (16 classes incl. Null)"
+    },
+    {
+      "id": "fusion-2026-mbt",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — MBT",
+      "f1_score": 0.787,
+      "f1_display": "0.787 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Multimodal Bottleneck Transformer (MBT)",
+      "evaluation": "3-fold CV",
+      "specialities": "50% overlap (16 classes incl. Null)"
+    },
+    {
+      "id": "salsa-2026-slip",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — SLIP",
+      "f1_score": 0.765,
+      "f1_display": "0.765 (Macro)",
+      "architecture": "SLIP (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (77.1% Bal. Acc.)"
+    },
+    {
+      "id": "harmes-2026-imu_lr_a-5s",
       "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
-      "short_citation": "Burchard et al. (2026)",
       "year": 2026,
       "paper_url": "https://arxiv.org/abs/2605.02596",
       "pdf_url": "https://arxiv.org/pdf/2605.02596",
       "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L+IMU_R+A",
+      "f1_score": 0.763,
+      "f1_display": "0.763 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Audio Conv2D-LSTM)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Both-wrist IMUs + audio (16 classes incl. Null); non-overlapping 5s windows"
+    },
+    {
+      "id": "harmes-2026-imu_lr_a-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L+IMU_R+A",
       "f1_score": 0.76,
       "f1_display": "0.760 (Macro)",
       "modalities": [
         "IMU",
         "Audio"
       ],
-      "architecture": "Late-Fusion Concatenation",
-      "evaluation": "LOPO",
-      "window_size": "5 s (50 Hz)",
-      "specialities": "Original HARMES dataset baseline (both-wrist IMUs + audio; 0.75 with humidity)"
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Audio Conv2D-LSTM)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Both-wrist IMUs + audio (16 classes incl. Null); non-overlapping 10s windows"
     },
     {
-      "id": "harmes-2026-ast",
+      "id": "salsa-2026-pclip",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — Pairwise CLIP",
+      "f1_score": 0.759,
+      "f1_display": "0.759 (Macro)",
+      "architecture": "Pairwise CLIP (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (76.7% Bal. Acc.)"
+    },
+    {
+      "id": "harmes-2026-all-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — ALL",
+      "f1_score": 0.758,
+      "f1_display": "0.758 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Audio Conv2D-LSTM + Env)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "All sensors: both-wrist IMUs + audio + humidity; non-overlapping 10s windows"
+    },
+    {
+      "id": "harmes-2026-all-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — ALL",
+      "f1_score": 0.754,
+      "f1_display": "0.754 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Audio Conv2D-LSTM + Env)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "All sensors: both-wrist IMUs + audio + humidity; non-overlapping 5s windows"
+    },
+    {
+      "id": "harmes-2026-imu_r_a-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_R+A",
+      "f1_score": 0.75,
+      "f1_display": "0.750 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Audio Conv2D-LSTM)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Right-wrist IMU + audio; non-overlapping 10s windows"
+    },
+    {
+      "id": "salsa-2026-looclip",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — LOO-CLIP",
+      "f1_score": 0.749,
+      "f1_display": "0.749 (Macro)",
+      "architecture": "LOO-CLIP (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (75.5% Bal. Acc.)"
+    },
+    {
+      "id": "fusion-2026-lmf",
       "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
-      "short_citation": "Mohamady et al. (2026) — AST",
       "year": 2026,
       "paper_url": "https://arxiv.org/abs/2606.27886",
       "pdf_url": "https://arxiv.org/pdf/2606.27886",
       "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — LMF",
+      "f1_score": 0.747,
+      "f1_display": "0.747 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Low-rank Multimodal Fusion (LMF)",
+      "evaluation": "3-fold CV",
+      "specialities": "50% overlap (16 classes incl. Null)"
+    },
+    {
+      "id": "fusion-2026-dec",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — Decision Fusion",
+      "f1_score": 0.747,
+      "f1_display": "0.747 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Decision-Level Fusion",
+      "evaluation": "3-fold CV",
+      "specialities": "50% overlap (16 classes incl. Null)"
+    },
+    {
+      "id": "harmes-2026-imu_r_a-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_R+A",
+      "f1_score": 0.736,
+      "f1_display": "0.736 (Macro)",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Audio Conv2D-LSTM)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Right-wrist IMU + audio; non-overlapping 5s windows"
+    },
+    {
+      "id": "fusion-2026-ast",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — AST",
       "f1_score": 0.734,
       "f1_display": "0.734 (Macro)",
       "modalities": [
@@ -113,44 +407,716 @@
       ],
       "architecture": "Audio Spectrogram Transformer (AST)",
       "evaluation": "3-fold CV",
+      "specialities": "Unimodal audio baseline; 50% overlap"
+    },
+    {
+      "id": "salsa-2026-crossl",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — CroSSL",
+      "f1_score": 0.718,
+      "f1_display": "0.718 (Macro)",
+      "architecture": "CroSSL (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (73.2% Bal. Acc.)"
+    },
+    {
+      "id": "harmes-2026-a_h-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — A+H",
+      "f1_score": 0.717,
+      "f1_display": "0.717 (Macro)",
+      "modalities": [
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Late-Fusion Concatenation (Audio Conv2D-LSTM + Env)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Audio + humidity; non-overlapping 10s windows"
+    },
+    {
+      "id": "salsa-2026-cocoa",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — COCOA",
+      "f1_score": 0.716,
+      "f1_display": "0.716 (Macro)",
+      "architecture": "COCOA (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (72.5% Bal. Acc.)"
+    },
+    {
+      "id": "harmes-2026-a-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — Audio",
+      "f1_score": 0.708,
+      "f1_display": "0.708 (Macro)",
+      "modalities": [
+        "Audio"
+      ],
+      "architecture": "Audio Conv2D-LSTM (Log-Mel Spectrogram)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Audio only; non-overlapping 10s windows"
+    },
+    {
+      "id": "harmes-2026-a-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — Audio",
+      "f1_score": 0.7,
+      "f1_display": "0.700 (Macro)",
+      "modalities": [
+        "Audio"
+      ],
+      "architecture": "Audio Conv2D-LSTM (Log-Mel Spectrogram)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Audio only; non-overlapping 5s windows"
+    },
+    {
+      "id": "fusion-2026-tinyhar",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
       "window_size": "10 s (500 samples @ 50 Hz)",
-      "specialities": "Best unimodal baseline in fusion comparison (50% overlap)"
+      "short_citation": "Mohamady et al. (2026) — TinyHAR",
+      "f1_score": 0.696,
+      "f1_display": "0.696 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "TinyHAR",
+      "evaluation": "3-fold CV",
+      "specialities": "Unimodal IMU baseline; 50% overlap"
+    },
+    {
+      "id": "harmes-2026-a_h-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — A+H",
+      "f1_score": 0.696,
+      "f1_display": "0.696 (Macro)",
+      "modalities": [
+        "Audio",
+        "Environmental"
+      ],
+      "architecture": "Late-Fusion Concatenation (Audio Conv2D-LSTM + Env)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Audio + humidity; non-overlapping 5s windows"
+    },
+    {
+      "id": "salsa-2026-focal",
+      "paper_title": "Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2612.35302",
+      "pdf_url": "https://arxiv.org/pdf/2612.35302",
+      "openalex_id": "https://openalex.org/W7253975336",
+      "modalities": [
+        "IMU",
+        "Audio"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "Not specified (patch-based)",
+      "short_citation": "Chen et al. (2026) — FOCAL",
+      "f1_score": 0.633,
+      "f1_display": "0.633 (Macro)",
+      "architecture": "FOCAL (Dilated Conv + 1-Layer Transformer + Linear Probe)",
+      "specialities": "SSL baseline on 15 classes (64.7% Bal. Acc.)"
+    },
+    {
+      "id": "harmes-2026-imu_lr-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L+IMU_R",
+      "f1_score": 0.628,
+      "f1_display": "0.628 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "DeepConvLSTM (Dual-Wrist Concatenation)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Both-wrist IMUs only; non-overlapping 10s windows"
+    },
+    {
+      "id": "harmes-2026-imu_lr-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L+IMU_R",
+      "f1_score": 0.619,
+      "f1_display": "0.619 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "DeepConvLSTM (Dual-Wrist Concatenation)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Both-wrist IMUs only; non-overlapping 5s windows"
+    },
+    {
+      "id": "harmes-2026-imu_lr_h-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L+IMU_R+H",
+      "f1_score": 0.617,
+      "f1_display": "0.617 (Macro)",
+      "modalities": [
+        "IMU",
+        "Environmental"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Env)",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Both-wrist IMUs + humidity; non-overlapping 5s windows"
+    },
+    {
+      "id": "harmes-2026-imu_lr_h-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L+IMU_R+H",
+      "f1_score": 0.609,
+      "f1_display": "0.609 (Macro)",
+      "modalities": [
+        "IMU",
+        "Environmental"
+      ],
+      "architecture": "Late-Fusion Concatenation (DeepConvLSTM + Env)",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Both-wrist IMUs + humidity; non-overlapping 10s windows"
+    },
+    {
+      "id": "harmes-2026-imu_r-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_R",
+      "f1_score": 0.598,
+      "f1_display": "0.598 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "DeepConvLSTM",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Right-wrist IMU only; non-overlapping 10s windows"
+    },
+    {
+      "id": "harmes-2026-imu_r-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_R",
+      "f1_score": 0.57,
+      "f1_display": "0.570 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "DeepConvLSTM",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Right-wrist IMU only; non-overlapping 5s windows"
+    },
+    {
+      "id": "harmes-2026-imu_l-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L",
+      "f1_score": 0.473,
+      "f1_display": "0.473 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "DeepConvLSTM",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Left-wrist IMU only; non-overlapping 10s windows"
     },
     {
       "id": "wisp-2026-ad",
       "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
-      "short_citation": "Wu et al. (2026) — Attend & Discriminate",
       "year": 2026,
       "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
       "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
       "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
-      "f1_score": 0.468,
-      "f1_display": "0.468 (Macro)",
       "modalities": [
         "IMU"
       ],
-      "architecture": "Attend-and-Discriminate",
-      "evaluation": "5-split Participant-disjoint",
+      "evaluation": "5-fold CV (Subject-disjoint)",
       "window_size": "5 s (50 Hz)",
-      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists (16 classes incl. Null)"
+      "short_citation": "Wu et al. (2026) — Attend-and-Discriminate",
+      "f1_score": 0.468,
+      "f1_display": "0.468 (Macro)",
+      "architecture": "Attend-and-Discriminate",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "harmes-2026-imu_l-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — IMU_L",
+      "f1_score": 0.456,
+      "f1_display": "0.456 (Macro)",
+      "modalities": [
+        "IMU"
+      ],
+      "architecture": "DeepConvLSTM",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Left-wrist IMU only; non-overlapping 5s windows"
     },
     {
       "id": "wisp-2026-random",
       "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
-      "short_citation": "Wu et al. (2026) — WISP-Random",
       "year": 2026,
       "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
       "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
       "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
-      "f1_score": 0.448,
-      "f1_display": "0.448 (Macro)",
       "modalities": [
         "IMU"
       ],
-      "architecture": "WISP-Random (Composable Representations)",
-      "evaluation": "5-split Participant-disjoint",
+      "evaluation": "5-fold CV (Subject-disjoint)",
       "window_size": "5 s (50 Hz)",
-      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists (16 classes incl. Null)"
+      "short_citation": "Wu et al. (2026) — WISP-Random",
+      "f1_score": 0.448,
+      "f1_display": "0.448 (Macro)",
+      "architecture": "WISP-Random",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-evolution",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — WISP-Evolution",
+      "f1_score": 0.439,
+      "f1_display": "0.439 (Macro)",
+      "architecture": "WISP-Evolution",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-rdst",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — RDST",
+      "f1_score": 0.435,
+      "f1_display": "0.435 (Macro)",
+      "architecture": "RDST",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-litetime",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — LITETime",
+      "f1_score": 0.431,
+      "f1_display": "0.431 (Macro)",
+      "architecture": "LITETime",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-minirocket",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — MiniRocket",
+      "f1_score": 0.424,
+      "f1_display": "0.424 (Macro)",
+      "architecture": "MiniRocket",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-fcn",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — FCN",
+      "f1_score": 0.396,
+      "f1_display": "0.396 (Macro)",
+      "architecture": "FCN",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-hinceptiontime",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — H-InceptionTime",
+      "f1_score": 0.391,
+      "f1_display": "0.391 (Macro)",
+      "architecture": "H-InceptionTime",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-resnet",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — ResNet",
+      "f1_score": 0.387,
+      "f1_display": "0.387 (Macro)",
+      "architecture": "ResNet",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-mrhydra",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — MR-Hydra",
+      "f1_score": 0.376,
+      "f1_display": "0.376 (Macro)",
+      "architecture": "MR-Hydra",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-multirocket",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — MultiRocket",
+      "f1_score": 0.371,
+      "f1_display": "0.371 (Macro)",
+      "architecture": "MultiRocket",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-quant",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — QUANT",
+      "f1_score": 0.351,
+      "f1_display": "0.351 (Macro)",
+      "architecture": "QUANT",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-ts2vec",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — TS2Vec",
+      "f1_score": 0.339,
+      "f1_display": "0.339 (Macro)",
+      "architecture": "TS2Vec",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-harnet",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — HARNet",
+      "f1_score": 0.324,
+      "f1_display": "0.324 (Macro)",
+      "architecture": "HARNet",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-cif",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — CIF",
+      "f1_score": 0.316,
+      "f1_display": "0.316 (Macro)",
+      "architecture": "CIF",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-balancedrf",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — Balanced-RF",
+      "f1_score": 0.31,
+      "f1_display": "0.310 (Macro)",
+      "architecture": "Balanced-RF",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-timesnet",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — TimesNet",
+      "f1_score": 0.291,
+      "f1_display": "0.291 (Macro)",
+      "architecture": "TimesNet",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-patchtst",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — PatchTST",
+      "f1_score": 0.289,
+      "f1_display": "0.289 (Macro)",
+      "architecture": "PatchTST",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-tfc",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — TF-C",
+      "f1_score": 0.175,
+      "f1_display": "0.175 (Macro)",
+      "architecture": "TF-C",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "wisp-2026-rfhmm",
+      "paper_title": "WISP: Composable Representations for Wrist-Worn Activity Recognition",
+      "year": 2026,
+      "paper_url": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "pdf_url": "https://pure-oai.bham.ac.uk/ws/files/322205203/WISP_arxiv_preview_20261007_191401UTC.pdf",
+      "openalex_id": "https://research.birmingham.ac.uk/en/publications/1cff8467-2d8f-4a59-8706-9ce7e2dd2aa4",
+      "modalities": [
+        "IMU"
+      ],
+      "evaluation": "5-fold CV (Subject-disjoint)",
+      "window_size": "5 s (50 Hz)",
+      "short_citation": "Wu et al. (2026) — RF-HMM",
+      "f1_score": 0.163,
+      "f1_display": "0.163 (Macro)",
+      "architecture": "RF-HMM",
+      "specialities": "3-axis wrist accelerometer only; averaged across left/right wrists over 5 repeated 70/10/20 splits (16 classes incl. Null)"
+    },
+    {
+      "id": "harmes-2026-h-10s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — Humidity",
+      "f1_score": 0.112,
+      "f1_display": "0.112 (Macro)",
+      "modalities": [
+        "Environmental"
+      ],
+      "architecture": "MLP on Handcrafted Humidity Features",
+      "window_size": "10 s (50 Hz)",
+      "specialities": "Humidity only (14 statistical features); non-overlapping 10s windows"
+    },
+    {
+      "id": "harmes-2026-h-5s",
+      "paper_title": "HARMES: A Multi-Modal Dataset for Wearable Human Activity Recognition with Motion, Environmental Sensing and Sound",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2605.02596",
+      "pdf_url": "https://arxiv.org/pdf/2605.02596",
+      "openalex_id": "W7160246476",
+      "evaluation": "LOPO",
+      "short_citation": "Burchard et al. (2026) — Humidity",
+      "f1_score": 0.098,
+      "f1_display": "0.098 (Macro)",
+      "modalities": [
+        "Environmental"
+      ],
+      "architecture": "MLP on Handcrafted Humidity Features",
+      "window_size": "5 s (50 Hz)",
+      "specialities": "Humidity only (14 statistical features); non-overlapping 5s windows"
+    },
+    {
+      "id": "fusion-2026-tsmixer",
+      "paper_title": "A Comparison of Fusion Techniques for Multi-Modal Human Activity Recognition on the HARMES Dataset",
+      "year": 2026,
+      "paper_url": "https://arxiv.org/abs/2606.27886",
+      "pdf_url": "https://arxiv.org/pdf/2606.27886",
+      "openalex_id": "arXiv:2606.27886",
+      "window_size": "10 s (500 samples @ 50 Hz)",
+      "short_citation": "Mohamady et al. (2026) — TSMixer",
+      "f1_score": 0.088,
+      "f1_display": "0.088 (Macro)",
+      "modalities": [
+        "Environmental"
+      ],
+      "architecture": "TSMixer",
+      "evaluation": "3-fold CV",
+      "specialities": "Unimodal humidity baseline; 50% overlap"
     }
   ],
   "pending_papers": [

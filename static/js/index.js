@@ -516,7 +516,7 @@ const FALLBACK_BENCHMARKS = {
             f1_display: '0.468 (Macro)',
             modalities: ['IMU'],
             architecture: 'Attend-and-Discriminate',
-            evaluation: '5-split Participant-disjoint',
+            evaluation: '5-fold CV (Subject-disjoint)',
             window_size: '5 s (50 Hz)',
             specialities: '3-axis wrist accelerometer only; averaged across left/right wrists (16 classes incl. Null)'
         }
@@ -541,16 +541,22 @@ function populateSelectOptions(selectEl, values, defaultLabel) {
     }
 }
 
+function getPaperGroup(entry) {
+    return (entry.short_citation || entry.paper_title || 'Unknown').split(' — ')[0].trim();
+}
+
 function renderPerformanceTable(entries, state) {
     const tbody = document.getElementById('performance-table-body');
     const countBadge = document.getElementById('performance-count-badge');
     if (!tbody) return;
 
     const query = (state.search || '').trim().toLowerCase();
+    const paperFilter = state.paper || '';
     const modFilter = state.modality || '';
     const evalFilter = state.evaluation || '';
 
     const filtered = entries.filter(entry => {
+        if (paperFilter && getPaperGroup(entry) !== paperFilter) return false;
         if (modFilter && !(entry.modalities || []).includes(modFilter)) return false;
         if (evalFilter && entry.evaluation !== evalFilter) return false;
         if (query) {
@@ -655,18 +661,22 @@ async function loadPerformance() {
     }
 
     const entries = data.entries || [];
+    const allPapers = Array.from(new Set(entries.map(getPaperGroup).filter(Boolean))).sort();
     const allModalities = Array.from(new Set(entries.flatMap(e => e.modalities || []))).sort();
     const allEvals = Array.from(new Set(entries.map(e => e.evaluation).filter(Boolean))).sort();
 
     const searchInput = document.getElementById('perf-search');
+    const paperSelect = document.getElementById('perf-paper-filter');
     const modSelect = document.getElementById('perf-modality-filter');
     const evalSelect = document.getElementById('perf-eval-filter');
 
+    populateSelectOptions(paperSelect, allPapers, 'All Papers');
     populateSelectOptions(modSelect, allModalities, 'All Modalities');
     populateSelectOptions(evalSelect, allEvals, 'All Evaluations');
 
     const state = {
         search: '',
+        paper: '',
         modality: '',
         evaluation: '',
         sortKey: 'f1_score',
@@ -678,6 +688,12 @@ async function loadPerformance() {
     if (searchInput) {
         searchInput.addEventListener('input', e => {
             state.search = e.target.value;
+            update();
+        });
+    }
+    if (paperSelect) {
+        paperSelect.addEventListener('change', e => {
+            state.paper = e.target.value;
             update();
         });
     }
